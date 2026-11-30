@@ -1,5 +1,7 @@
 # jsonld-item
 
+[![CI](https://github.com/hermez-agency/jsonld-item/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hermez-agency/jsonld-item/actions/workflows/ci.yml)
+
 A small toolkit for working with JSON-LD items and collections, as served by
 [API Platform](https://api-platform.com) and other Hydra APIs.
 
