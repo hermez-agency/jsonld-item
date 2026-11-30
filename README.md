@@ -55,6 +55,26 @@ server.
 from writing `typeof x === "string" ? x : x["@id"]` everywhere — a JSON-LD API
 returns relations sometimes as an IRI, sometimes as an embedded object.
 
+### `isApiIri` as a guard
+
+`isApiIri` is often used before a `fetch` or a navigation, so a string that
+starts with the prefix but resolves elsewhere is rejected:
+
+| Rejected | Why |
+| --- | --- |
+| `//evil.com/api/x` | Protocol-relative: points at another host |
+| `/\evil.com/api/x`, `/api\x` | Browsers read `\` as `/` |
+| `/api/x` with a tab, newline or other control character | Browsers strip them, which can rebuild `//evil.com` |
+| `/api/../admin`, `/api/./x`, `/api/%2e%2e/admin` | `.` and `..` segments (even encoded) move out of the prefix |
+| `javascript:…`, `data:…`, `vbscript:…` | Any scheme other than `http:` and `https:` |
+
+The prefix is compared literally: `isApiIri("/apixv2/a", "/api.v2/")` is
+`false`, no character has a special meaning. Dots inside a segment
+(`/api/files/report..pdf`) and in the query string or fragment are still
+accepted. `isApiIri` does not check absolute IRIs against a list of allowed
+hosts: with an absolute prefix such as `https://example.com/api/`, the prefix
+itself decides.
+
 ### Building
 
 ```ts
