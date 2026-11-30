@@ -13,3 +13,14 @@ test("Extract JsonLdType", () => {
   expect(getLdTypeFromUri(good[1])).toBe("/api/b")
   expect(getLdTypeFromUri(good[2])).toBe("/front/c/a")
 })
+
+test.each([
+  ["/api/articles/42/", "/api/articles"],
+  ["/api/articles/42?x=1", "/api/articles"],
+  ["/api/articles/42#frag", "/api/articles"],
+  ["/api/articles/42/?x=1#frag", "/api/articles"],
+  ["https://h/api/articles/42", "/api/articles"],
+  ["https://h:8080/api/articles/42/?x=1#f", "/api/articles"],
+])("getLdTypeFromUri(%s) -> %s", (input, expected) => {
+  expect(getLdTypeFromUri(input)).toBe(expected)
+})
