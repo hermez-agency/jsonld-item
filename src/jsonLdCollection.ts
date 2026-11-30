@@ -6,6 +6,23 @@ import {
 } from "@/jsonLDItem"
 import { createJsonLd } from "@/createJsonLd"
 
+/**
+ * Pagination view of a collection (`view` / `hydra:view`).
+ * Page links are read without or with the `hydra:` prefix.
+ */
+export interface JsonLdCollectionView {
+  "@id"?: string
+  "@type"?: string
+  first?: JsonLdIri
+  last?: JsonLdIri
+  next?: JsonLdIri
+  previous?: JsonLdIri
+  "hydra:first"?: JsonLdIri
+  "hydra:last"?: JsonLdIri
+  "hydra:next"?: JsonLdIri
+  "hydra:previous"?: JsonLdIri
+}
+
 interface JsonLdCollectionBase extends BaseJsonLdItemInterface {
   "@id": JsonLdIri
   "@type": JsonLdType
@@ -20,6 +37,7 @@ export interface JsonLdMemberCollection<
 > extends JsonLdCollectionBase {
   member: JsonLDItem<T>[]
   totalItems?: number
+  view?: JsonLdCollectionView
 }
 
 /**
@@ -30,6 +48,7 @@ export interface JsonLdHydraMemberCollection<
 > extends JsonLdCollectionBase {
   "hydra:member": JsonLDItem<T>[]
   "hydra:totalItems"?: number
+  "hydra:view"?: JsonLdCollectionView
 }
 
 /**
