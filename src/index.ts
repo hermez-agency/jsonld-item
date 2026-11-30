@@ -4,6 +4,7 @@
 
 export * from "@/jsonLDItem"
 export * from "@/jsonLdCollection"
+export * from "@/jsonLdPagination"
 export * from "@/createJsonLd"
 export * from "@/createJsonLdIri"
 export * from "@/getIdFromIri"
